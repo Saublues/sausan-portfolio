@@ -1,0 +1,79 @@
+/* Bottom 1: Micro-Thumbnail Filmstrip Navigation */
+.filmstrip-nav {
+  padding-inline: var(--gutter);
+  display: flex;
+  justify-content: center;
+}
+
+.filmstrip-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.filmstrip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 36px;
+  padding: 4px;
+  touch-action: manipulation;
+  transition: transform 280ms var(--ease-editorial);
+}
+
+.filmstrip-thumb-wrap {
+  display: block;
+  width: 36px;
+  height: 23px;
+  overflow: hidden;
+  border-radius: 1px;
+  background-color: var(--surface);
+  opacity: 0.36;
+  outline: 1px solid rgba(17, 18, 17, 0.14);
+  outline-offset: 0;
+  transition:
+    opacity 280ms ease,
+    transform 280ms var(--ease-editorial),
+    outline-color 280ms ease;
+}
+
+.filmstrip-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.filmstrip-btn:hover .filmstrip-thumb-wrap,
+.filmstrip-btn:focus-visible .filmstrip-thumb-wrap {
+  opacity: 0.78;
+}
+
+/* WCAG 1.4.1: Active state communicated via scale, frame thickness, and offset—not color alone */
+.filmstrip-btn[aria-current="true"] .filmstrip-thumb-wrap {
+  opacity: 1;
+  transform: scale(1.18) translateY(-2px);
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .filmstrip-list {
+    gap: 0.65rem;
+  }
+
+  .filmstrip-btn {
+    min-width: 46px;
+    min-height: 38px;
+  }
+
+  .filmstrip-thumb-wrap {
+    width: 42px;
+    height: 26px;
+  }
+}

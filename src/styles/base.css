@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Accessible skip link & screen-reader utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: var(--ink);
+  color: var(--ground);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+/* Pixel typography roles */
+.t-pixel-wordmark {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.75rem, 0.65rem + 0.4vw, 1.0625rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.t-card-pixel-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.9375rem, 0.88rem + 0.35vw, 1.1875rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  margin: 0;
+}
+
+/* Uncut Sans typographic roles */
+.t-project-title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t-section-heading {
+  font-size: var(--text-heading);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t-statement {
+  font-size: var(--text-statement);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  max-width: 44ch;
+  margin: 0;
+}
+
+.t-body {
+  font-size: var(--text-body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.t-nav {
+  font-size: var(--text-nav);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.t-meta {
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}

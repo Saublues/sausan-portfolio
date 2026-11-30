@@ -1,0 +1,79 @@
+/* Progressive CSS Scroll-Driven Animations & View Transitions */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes editorial-reveal {
+    from {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .hero-media-frame[data-reveal="true"] {
+    animation: editorial-reveal 520ms var(--ease-editorial) backwards;
+  }
+
+  /* Below-the-fold scroll-driven section entrance */
+  @supports ((animation-timeline: view()) and (animation-range: entry 0% cover 25%)) {
+    @keyframes rise-in {
+      from {
+        opacity: 0.2;
+        transform: translate3d(0, 24px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+/* View Transitions aspect-ratio stability */
+::view-transition-old(active-project-media),
+::view-transition-new(active-project-media) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mandatory reduced-motion safety: preserve full visibility & drop spatial travel */
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .hero-media-img,
+  .hero-media-frame,
+  .scroll-reveal,
+  .filmstrip-thumb-wrap {
+    animation: none !important;
+    transition-duration: 180ms !important;
+  }
+
+  .hero-card[data-active="false"] {
+    transform: none !important;
+    opacity: 0.8 !important;
+  }
+
+  .hero-media-frame,
+  .hero-media-img {
+    transform: none !important;
+  }
+
+  .hero-media-video {
+    display: none !important;
+  }
+
+  .hero-media-fallback {
+    display: block !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

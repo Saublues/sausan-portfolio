@@ -1,0 +1,192 @@
+/* Fixed minimal white header */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 40;
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 0.35rem + 1.2vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
+  color: var(--ink-muted);
+  transition: color var(--dur-ui) ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* Centered Bi-Directional Looping Gallery Stage */
+.hero-stage {
+  position: relative;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  padding-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+.hero-carousel-shell {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.hero-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1.25rem;
+  padding-block: 2.5rem 3.25rem;
+  padding-inline: calc(50vw - var(--card-w) / 2);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Endless CSS order parking: last slide left of first, first slide right of last */
+.hero-track > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.hero-track > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
+.hero-card {
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+  max-width: var(--card-w);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+  transition:
+    transform 640ms var(--ease-editorial),
+    opacity 520ms var(--ease-editorial);
+}
+
+.hero-card[data-active="false"] {
+  opacity: 0.64;
+  transform: scale(0.95);
+}
+
+.hero-card[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0.9rem;
+}
+
+.hero-card-title-wrap {
+  transition: opacity 380ms var(--ease-editorial);
+}
+
+.hero-card[data-active="false"] .hero-card-title-wrap {
+  opacity: 0.6;
+}
+
+/* Clean rounded shadow-only frame — zero brackets, zero tilt */
+.hero-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition:
+    transform 420ms var(--ease-editorial),
+    box-shadow 520ms var(--ease-editorial);
+}
+
+.hero-card[data-active="false"] .hero-media-frame {
+  box-shadow:
+    0 10px 28px -12px rgba(17, 18, 17, 0.12),
+    0 2px 6px rgba(17, 18, 17, 0.05);
+}
+
+.hero-card[data-active="true"] .hero-media-frame {
+  box-shadow:
+    0 24px 60px -14px var(--card-shadow, rgba(17, 18, 17, 0.2)),
+    0 10px 26px -8px rgba(17, 18, 17, 0.14),
+    0 1px 4px rgba(17, 18, 17, 0.08);
+}
+
+.hero-card[data-active="true"] .hero-card-link:hover .hero-media-frame,
+.hero-card[data-active="true"] .hero-card-link:focus-visible .hero-media-frame {
+  transform: translate3d(0, -3px, 0);
+  box-shadow:
+    0 34px 78px -14px var(--card-shadow, rgba(17, 18, 17, 0.25)),
+    0 14px 32px -8px rgba(17, 18, 17, 0.16),
+    0 2px 6px rgba(17, 18, 17, 0.09);
+}
+
+.hero-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero-media-fallback {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .hero-track {
+    gap: clamp(1.75rem, 3.2vw, 3.25rem);
+    padding-block: 2.75rem 3.5rem;
+  }
+
+  .hero-card-link {
+    gap: 1.15rem;
+  }
+
+  .hero-media-frame {
+    aspect-ratio: 16 / 10;
+    max-height: 52vh;
+  }
+}

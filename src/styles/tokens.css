@@ -1,0 +1,57 @@
+:root {
+  /* Steady pure white gallery canvas */
+  --ground: #ffffff;
+  --surface: #f5f5f4;
+  --ink: #111211;
+  --ink-muted: #666866;
+  --accent: #111211;
+
+  /* Below-the-fold neutral tokens */
+  --paper-ground: #ffffff;
+  --paper-surface: #f6f6f5;
+  --paper-ink: #111211;
+  --paper-ink-muted: #666866;
+
+  /* Typography families */
+  --font-sans: var(--font-uncut-sans), "Uncut Sans", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-pixel: var(--font-geist-pixel-square), "Geist Pixel", monospace;
+
+  /* Fluid type scale */
+  --text-title: clamp(2rem, 1.2rem + 2.8vw, 4rem);
+  --text-heading: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  --text-statement: clamp(1.25rem, 1rem + 0.8vw, 2rem);
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-nav: 0.9375rem;
+  --text-meta: 0.875rem;
+
+  /* Layout geometry — mobile-first outer gutter */
+  --gutter: 1rem;
+  --header-h: 3.75rem;
+  --radius-sharp: 2px;
+  --measure: 64ch;
+  --card-w: 76vw;
+
+  /* Motion timings */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 260ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 1.75rem;
+    --header-h: 4.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --card-w: min(45vw, 680px);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 2.25rem;
+  }
+}

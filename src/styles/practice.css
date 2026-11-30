@@ -1,0 +1,92 @@
+/* Practice & Footer Close */
+.practice-band {
+  background-color: var(--paper-surface);
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.practice-body-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.facts-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.fact-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+
+.fact-term {
+  color: var(--paper-ink-muted);
+}
+
+.fact-detail {
+  margin: 0;
+  font-weight: 500;
+}
+
+.site-footer {
+  padding-inline: var(--gutter);
+  padding-block: clamp(4rem, 3rem + 4vw, 7rem) clamp(2.5rem, 2rem + 2vw, 4rem);
+  background-color: var(--paper-ground);
+  color: var(--paper-ink);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: opacity var(--dur-ui) ease;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  opacity: 0.55;
+}
+
+.footer-bottom {
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  color: var(--paper-ink-muted);
+}
+
+@media (min-width: 768px) {
+  .fact-item {
+    grid-template-columns: 10rem 1fr;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .practice-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
